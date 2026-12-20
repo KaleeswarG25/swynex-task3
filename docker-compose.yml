@@ -1,0 +1,19 @@
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: swynex-task03-demo:local
+    container_name: swynex-task03-demo
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=16m,mode=1777
+    environment:
+      INPUT_FILE: /app/mock-input.json
+      OUTPUT_FILE: /tmp/working-data.json
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./working-data.json:/tmp/working-data.json:rw
+    command: ["python", "/app/run.py"]
+    restart: "no"
