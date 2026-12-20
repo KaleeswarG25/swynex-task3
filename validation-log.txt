@@ -1,0 +1,151 @@
+=== SYNTHETIC DATA - Task 03 Container Validation Log ===
+
+[T01] Normal input (mock-input.json, 24 valid records)
+T01: OK: 24 records validated, 0 flagged -> working-data.json
+T01 exit=0 records=24 pass=True
+
+[T02a] Empty input file
+T02a: ERROR: input empty (0 records)
+T02a exit=1 expected=1 (empty rejected)
+
+[T02b] Missing input file (path does not exist)
+T02b: ERROR: input not found: tmp-does-not-exist.csv
+T02b exit=1 expected=1 (missing rejected). pass=True
+
+[T03] duration_seconds=-5 and stage=unknown_stage (must flag, not correct)
+T03: OK: 24 records validated, 1 flagged -> tmp-out3.json
+T03 exit=2 first_record_flags=[unknown_stage,negative_duration] pass=True
+
+[CONTAINER] Non-root + environment configuration checks
+Dockerfile defines USER 10001:10001 -> True
+Dockerfile defines ENV INPUT_FILE/OUTPUT_FILE -> True
+compose sets user 10001:10001 -> True
+compose sets read_only: true -> True
+.env.example present -> True
+
+[DOCKER] docker build
+#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 974B 0.0s done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 1.2s
+System.Management.Automation.RemoteException
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+System.Management.Automation.RemoteException
+#4 [internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 1.1s
+System.Management.Automation.RemoteException
+#5 [internal] load .dockerignore
+#5 transferring context: 176B done
+#5 DONE 0.0s
+System.Management.Automation.RemoteException
+#6 [internal] load build context
+#6 transferring context: 7.35kB 0.0s done
+#6 DONE 0.0s
+System.Management.Automation.RemoteException
+#7 [1/4] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#7 resolve docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf 0.0s done
+#7 DONE 0.1s
+System.Management.Automation.RemoteException
+#8 [2/4] RUN groupadd --gid 10001 appuser  && useradd  --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin appuser  && mkdir -p /app /tmp  && chown -R 10001:10001 /app /tmp
+#8 CACHED
+System.Management.Automation.RemoteException
+#9 [3/4] WORKDIR /app
+#9 CACHED
+System.Management.Automation.RemoteException
+#10 [4/4] COPY --chown=root:root run.py practice-data.csv mock-input.json /app/
+#10 CACHED
+System.Management.Automation.RemoteException
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:f83498cd65be31a25e1645ed9f06af2a61f7ba82385134535677dfdef5e6dd15 done
+#11 exporting config sha256:1dcac65683c467cc820bf98e4cdaa5ffabbae0ddd1852e467e7b2023cfdf0d41 done
+#11 exporting attestation manifest sha256:073d17553d0ab60b5f2cfd70b1218d6a0120d9d60f7b3551f57c9a4477995db0 0.0s done
+#11 exporting manifest list sha256:e86c5fe6761be8633cd1345baac531f42ff83395e8fe0de078276d79279f79b6 0.0s done
+#11 naming to docker.io/library/swynex-task03-demo:local done
+#11 unpacking to docker.io/library/swynex-task03-demo:local 0.0s done
+#11 DONE 0.2s
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/aqqg34b2923tvakik2804719w
+docker build pass=True
+
+[DOCKER] docker run (non-root id check)
+OK: 24 records validated, 0 flagged -> /tmp/working-data.json
+docker run uid check pass=False
+Python detected: True
+Docker detected: True
+Repo root: C:\Users\EXWAR\Music\n\syxney\task1\swynex-task03-repo
+mock-input.json written (24 records, BOM-free)
+
+--- Running T01 (normal) ---
+T01: OK: 24 records validated, 0 flagged -> working-data.json
+
+--- Running T02 (empty + missing) ---
+T02a: ERROR: input empty (0 records)
+T02b: ERROR: input not found: tmp-does-not-exist.csv
+
+--- Running T03 (constraint violation) ---
+T03: OK: 24 records validated, 1 flagged -> tmp-out3.json
+
+--- Container checks ---
+Dockerfile defines USER 10001:10001 -> True
+Dockerfile defines ENV INPUT_FILE/OUTPUT_FILE -> True
+compose sets user 10001:10001 -> True
+compose sets read_only: true -> True
+.env.example present -> True
+
+--- Docker build + run (real container check) ---
+#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 974B 0.0s done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 1.2s
+System.Management.Automation.RemoteException
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+System.Management.Automation.RemoteException
+#4 [internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 1.1s
+System.Management.Automation.RemoteException
+#5 [internal] load .dockerignore
+#5 transferring context: 176B done
+#5 DONE 0.0s
+System.Management.Automation.RemoteException
+#6 [internal] load build context
+#6 transferring context: 7.35kB 0.0s done
+#6 DONE 0.0s
+System.Management.Automation.RemoteException
+#7 [1/4] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#7 resolve docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf 0.0s done
+#7 DONE 0.1s
+System.Management.Automation.RemoteException
+#8 [2/4] RUN groupadd --gid 10001 appuser  && useradd  --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin appuser  && mkdir -p /app /tmp  && chown -R 10001:10001 /app /tmp
+#8 CACHED
+System.Management.Automation.RemoteException
+#9 [3/4] WORKDIR /app
+#9 CACHED
+System.Management.Automation.RemoteException
+#10 [4/4] COPY --chown=root:root run.py practice-data.csv mock-input.json /app/
+#10 CACHED
+System.Management.Automation.RemoteException
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:f83498cd65be31a25e1645ed9f06af2a61f7ba82385134535677dfdef5e6dd15 done
+#11 exporting config sha256:1dcac65683c467cc820bf98e4cdaa5ffabbae0ddd1852e467e7b2023cfdf0d41 done
+#11 exporting attestation manifest sha256:073d17553d0ab60b5f2cfd70b1218d6a0120d9d60f7b3551f57c9a4477995db0 0.0s done
+#11 exporting manifest list sha256:e86c5fe6761be8633cd1345baac531f42ff83395e8fe0de078276d79279f79b6 0.0s done
+#11 naming to docker.io/library/swynex-task03-demo:local done
+#11 unpacking to docker.io/library/swynex-task03-demo:local 0.0s done
+#11 DONE 0.2s
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/aqqg34b2923tvakik2804719w
+OK: 24 records validated, 0 flagged -> /tmp/working-data.json
