@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (24 valid records),"run.py exit 0; 24 records written; 0 flags","exit=0; 24 rows in working-data.json; 0 flags",PASS,"validation-log.txt [T01]"
+T02,Missing or empty input,"Empty file -> exit 1; missing file -> exit 1","T02a empty->exit 1; T02b missing path->exit 1",PASS,"validation-log.txt [T02a],[T02b]"
+T03,Constraint violation (duration=-5, stage=unknown_stage),"run.py exit 2; both violations flagged","exit=2; flags=[negative_duration, unknown_stage]",PASS,"validation-log.txt [T03]"
