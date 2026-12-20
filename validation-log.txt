@@ -149,3 +149,121 @@ System.Management.Automation.RemoteException
 System.Management.Automation.RemoteException
 View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/aqqg34b2923tvakik2804719w
 OK: 24 records validated, 0 flagged -> /tmp/working-data.json
+
+[DOCKER BUILD]
+docker : #0 building with 
+"desktop-linux" instance using 
+docker driver
+At line:4 char:1
++ docker build -t 
+swynex-task03-demo:local . 2>&1 | 
+Tee-Object docker-b ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
+    + CategoryInfo          : NotS 
+   pecified: (#0 building wit...g  
+   docker driver:String) [], Rem   
+ oteException
+    + FullyQualifiedErrorId : Nati 
+   veCommandError
+ 
+
+#1 [internal] load build 
+definition from Dockerfile
+#1 transferring dockerfile: 974B 
+0.0s done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-
+image://docker.io/docker/dockerfile
+:1.7
+#2 DONE 1.8s
+
+#3 docker-image://docker.io/docker/
+dockerfile:1.7@sha256:a57df69d0ea82
+7fb7266491f2813635de6f17269be881f69
+6fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerf
+ile:1.7@sha256:a57df69d0ea827fb7266
+491f2813635de6f17269be881f696fbfdf2
+d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for 
+docker.io/library/python:3.11-slim
+#4 DONE 1.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 176B 0.0s 
+done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 6.37kB 
+0.0s done
+#6 DONE 0.0s
+
+#7 [1/4] FROM docker.io/library/pyt
+hon:3.11-slim@sha256:d53230baf257e6
+95b3d3096b8bfe47bb24ebde171eb74b9d3
+c5164cf017849cf
+#7 resolve docker.io/library/python
+:3.11-slim@sha256:d53230baf257e695b
+3d3096b8bfe47bb24ebde171eb74b9d3c51
+64cf017849cf 0.1s done
+#7 DONE 0.1s
+
+#8 [2/4] RUN groupadd --gid 10001 
+appuser  && useradd  --uid 10001 
+--gid 10001 --no-create-home 
+--shell /usr/sbin/nologin appuser  
+&& mkdir -p /app /tmp  && chown -R 
+10001:10001 /app /tmp
+#8 CACHED
+
+#9 [3/4] WORKDIR /app
+#9 CACHED
+
+#10 [4/4] COPY --chown=root:root 
+run.py practice-data.csv 
+mock-input.json /app/
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:f8349
+8cd65be31a25e1645ed9f06af2a61f7ba82
+385134535677dfdef5e6dd15 done
+#11 exporting config sha256:1dcac65
+683c467cc820bf98e4cdaa5ffabbae0ddd1
+852e467e7b2023cfdf0d41 done
+#11 exporting attestation manifest 
+sha256:1bca454a87823ed93642d384b78b
+7ea2cb037cf71d8818f1846fd70739ccb04
+f
+#11 exporting attestation manifest 
+sha256:1bca454a87823ed93642d384b78b
+7ea2cb037cf71d8818f1846fd70739ccb04
+f 0.0s done
+#11 exporting manifest list sha256:
+137d340c59cca37946cddd6e6ef470939bd
+040369d8521e3b1bdff32f24e314d 0.0s 
+done
+#11 naming to docker.io/library/swy
+nex-task03-demo:local done
+#11 unpacking to docker.io/library/
+swynex-task03-demo:local
+#11 unpacking to docker.io/library/
+swynex-task03-demo:local 0.2s done
+#11 DONE 0.4s
+
+View build details: docker-desktop:
+//dashboard/build/desktop-linux/des
+ktop-linux/ttowl7vkyp4lpbdoh1md2h80
+y
+
+[DOCKER RUN id]
+OK: 24 records validated, 0 flagged -> /tmp/working-data.json
+
+[DOCKER RUN entrypoint]
+OK: 24 records validated, 0 flagged -> /tmp/out.json
