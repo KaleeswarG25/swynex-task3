@@ -1,0 +1,12 @@
+.git
+.gitignore
+*.md
+!README.md
+validation-log.txt
+validation-template.csv
+*.ps1
+.vscode
+.idea
+**/__pycache__
+**/*.pyc
+.env
